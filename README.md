@@ -1,58 +1,109 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Talamau Press.id
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **"Berani Menguji, Jujur Menyampaikan."**
 
-## About Laravel
+**Talamau Press.id** adalah portal berita digital independen berbasis web yang dibangun menggunakan **Laravel 13**, **PHP 8.5**, **MySQL**, dan **Blade**. Aplikasi ini dirancang untuk menyajikan berita, liputan mendalam, opini, dan sorotan rubrik secara cepat, jernih, dan terstruktur, dilengkapi panel manajemen berita serta manajemen akun admin berbasis role.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Halaman Publik & Navigasi Kategori/Rubrik**
+  - Tampilan beranda dengan *Breaking News Ticker*, Headline Utama (*Featured*), daftar Berita Terbaru, Sorotan Rubrik, serta widget Berita Terpopuler berdasarkan jumlah pembaca (`views`).
+  - Filter kategori & rubrik yang ketat untuk:
+    - **Menu Utama:** `Beranda`, `Info Tuahbasamo`, `Ekonomi`, `Hukum`, `Politik`, `Sastra`, `Opini`, `Tokoh`
+    - **Rubrik & Fitur:** `Politik`, `Investigasi`, `Hukum`, `Ekonomi`, `Lingkungan`, `Humaniora`, `Perspektif`, `Sastra`
+  - Pencarian berita (`?q=`) dan modal baca artikel lengkap dengan fitur salin tautan artikel.
 
-## Learning Laravel
+- **CRUD Artikel & Unggah Gambar Sampul**
+  - Tambah, edit, dan hapus berita langsung melalui modal **Kelola Berita** khusus admin.
+  - Mendukung unggah gambar sampul lokal (`JPG`, `PNG`, `WebP`, maks. 2 MB) ke disk `public` (`storage/app/public/articles`), input URL gambar eksternal, atau gambar default otomatis bila dikosongkan.
+  - Pembersihan otomatis file gambar lokal lama saat gambar diganti atau artikel dihapus.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Autentikasi Admin Berbasis Role Middleware**
+  - Halaman login & logout khusus redaksi (`/login`, `/logout`).
+  - Proteksi rute mutasi artikel (`POST`, `PUT`, `DELETE`) dan rute manajemen admin menggunakan middleware `auth` dan `admin` (`EnsureUserIsAdmin`) yang mengembalikan `403 Forbidden` bagi pengguna non-admin.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **Manajemen Akun Admin**
+  - Penambahan akun admin baru (`role = 'admin'`) dengan validasi email unik dan password minimal 8 karakter.
+  - Fitur ganti kata sandi untuk akun admin yang sedang login dengan verifikasi kata sandi saat ini.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Tech Stack
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **Backend Framework:** Laravel 13
+- **Bahasa Pemrograman:** PHP 8.5
+- **Database:** MySQL
+- **Templating Engine:** Blade
+- **Styling:** CSS kustom (`public/css/style.css`)
 
+---
+
+## Panduan Instalasi Lokal (Laragon)
+
+Pastikan **Laragon** sudah terpasang dengan **PHP 8.5**, **Composer**, **Apache**, dan **MySQL**.
+
+### 1. Clone Repositori
+Buka terminal di direktori `C:\laragon\www` lalu jalankan:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <url-repositori-anda> sunshine-news
+cd sunshine-news
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Instal Dependensi PHP
+```bash
+composer install
+```
 
-## Contributing
+### 3. Salin dan Konfigurasi `.env`
+```bash
+cp .env.example .env
+```
+Sesuaikan konfigurasi database MySQL di file `.env`:
+```env
+APP_NAME="Talamau Press.id"
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sunshine_news
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Generate Application Key
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+### 5. Jalankan Apache & MySQL di Laragon
+Buka aplikasi **Laragon**, klik **Start All** agar layanan **Apache** dan **MySQL** aktif, lalu buat database kosong bernama `sunshine_news` di MySQL (misalnya melalui HeidiSQL atau phpMyAdmin).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 6. Jalankan Migrasi & Seeder
+```bash
+php artisan migrate --seed
+```
+Perintah ini akan membuat seluruh tabel yang diperlukan beserta 1 akun admin default:
+- **Email:** `admin@sunshine.local`
+- **Password:** `password123`
 
-## Security Vulnerabilities
+*(Disarankan segera mengganti kata sandi melalui menu **Kelola Admin** setelah login pertama kali.)*
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 7. Hubungkan Storage Publik
+```bash
+php artisan storage:link
+```
+Langkah ini menghubungkan `public/storage` ke `storage/app/public` agar gambar sampul berita yang diunggah dapat ditampilkan di browser.
 
-## License
+### 8. Akses Aplikasi
+Buka aplikasi melalui virtual host Laragon (misalnya `http://sunshine-news.test`) atau jalankan server pengembangan bawaan Laravel:
+```bash
+php artisan serve
+```
+Lalu akses di `http://127.0.0.1:8000`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Pengembang
+
+- **Rifki Ananda** (`rifkianst`)

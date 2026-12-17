@@ -12,11 +12,6 @@ use Illuminate\View\View;
 class ArticleController extends Controller
 {
     /**
-     * Default Unsplash fallback image URL when no image is provided.
-     */
-    private const DEFAULT_IMAGE_URL = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80';
-
-    /**
      * Display the news portal homepage with optional category filter and search.
      */
     public function index(Request $request): View
@@ -114,12 +109,11 @@ class ArticleController extends Controller
         $author = trim((string) ($validated['author'] ?? ''));
 
         if ($request->hasFile('image_file')) {
-            $path = $request->file('image_file')->store('articles', 'public');
-            $image = asset('storage/'.$path);
+            $image = $request->file('image_file')->store('articles', 'public');
         } elseif (! empty($validated['image_url'])) {
             $image = $validated['image_url'];
         } else {
-            $image = self::DEFAULT_IMAGE_URL;
+            $image = null;
         }
 
         Article::create([
@@ -149,8 +143,7 @@ class ArticleController extends Controller
 
         if ($request->hasFile('image_file')) {
             $this->deleteLocalImage($article->image);
-            $path = $request->file('image_file')->store('articles', 'public');
-            $image = asset('storage/'.$path);
+            $image = $request->file('image_file')->store('articles', 'public');
         } elseif (! empty($validated['image_url'])) {
             if ($validated['image_url'] !== $article->image) {
                 $this->deleteLocalImage($article->image);
@@ -229,25 +222,11 @@ class ArticleController extends Controller
     /**
      * Delete an uploaded article image from the public storage disk if stored locally.
      */
-    private function deleteLocalImage(?string $imageUrl): void
+    private function deleteLocalImage(?string $image): void
     {
-        if ($imageUrl === null || $imageUrl === '') {
-            return;
-        }
+        $relativePath = Article::extractLocalStoragePath($image);
 
-        $urlPath = parse_url($imageUrl, PHP_URL_PATH);
-        if (! is_string($urlPath)) {
-            return;
-        }
-
-        $storagePrefix = '/storage/';
-        $prefixPosition = strpos($urlPath, $storagePrefix);
-        if ($prefixPosition === false) {
-            return;
-        }
-
-        $relativePath = substr($urlPath, $prefixPosition + strlen($storagePrefix));
-        if (str_starts_with($relativePath, 'articles/') && Storage::disk('public')->exists($relativePath)) {
+        if ($relativePath !== null && Storage::disk('public')->exists($relativePath)) {
             Storage::disk('public')->delete($relativePath);
         }
     }

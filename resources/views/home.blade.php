@@ -44,7 +44,7 @@
         'Humaniora',
         'Perspektif',
     ];
-    $defaultImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80';
+    $defaultImage = \App\Models\Article::DEFAULT_IMAGE_URL;
     $tickerItems = $articles->take(3);
     if ($tickerItems->isEmpty()) {
         $tickerItems = $featured->take(3);
@@ -168,7 +168,7 @@
         @endphp
         <section class="hero-section" id="hero-section">
           <article class="hero-main" data-article-id="{{ $heroMain->id }}">
-            <img src="{{ $heroMain->image ?: $defaultImage }}" alt="{{ $heroMain->title }}" loading="lazy" />
+            <img src="{{ $heroMain->image_url }}" alt="{{ $heroMain->title }}" loading="lazy" />
             <div class="hero-main-body">
               <span class="cat-badge">{{ $heroMain->category }}</span>
               <h1>{{ $heroMain->title }}</h1>
@@ -179,7 +179,7 @@
           <div class="hero-side">
             @foreach($heroSides as $side)
               <article class="hero-side-card" data-article-id="{{ $side->id }}">
-                <img src="{{ $side->image ?: $defaultImage }}" alt="{{ $side->title }}" loading="lazy" />
+                <img src="{{ $side->image_url }}" alt="{{ $side->title }}" loading="lazy" />
                 <div class="hero-side-body">
                   <span class="cat-badge">{{ $side->category }}</span>
                   <h3>{{ $side->title }}</h3>
@@ -213,7 +213,7 @@
         <div class="news-grid" id="news-grid">
           @forelse($articles as $article)
             <article class="news-card" data-article-id="{{ $article->id }}">
-              <img src="{{ $article->image ?: $defaultImage }}" alt="{{ $article->title }}" loading="lazy" />
+              <img src="{{ $article->image_url }}" alt="{{ $article->title }}" loading="lazy" />
               <div class="news-card-body">
                 <span class="cat-badge">{{ $article->category }}</span>
                 <h3>{{ $article->title }}</h3>
@@ -247,7 +247,7 @@
           <div class="minang-grid" id="minang-grid">
             @forelse($rubrikHighlights as $item)
               <article class="minang-card" data-article-id="{{ $item->id }}">
-                <img src="{{ $item->image ?: $defaultImage }}" alt="{{ $item->title }}" loading="lazy" />
+                <img src="{{ $item->image_url }}" alt="{{ $item->title }}" loading="lazy" />
                 <h4>{{ $item->title }}</h4>
               </article>
             @empty
@@ -724,7 +724,7 @@
       if (!article) return;
 
       const body = document.getElementById('article-modal-body');
-      const imageUrl = article.image || DEFAULT_IMAGE;
+      const imageUrl = article.image_url || DEFAULT_IMAGE;
       const dateLabel = formatDate(article.created_at);
 
       body.innerHTML = `
